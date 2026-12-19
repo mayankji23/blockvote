@@ -63,6 +63,10 @@ deployed address and ABI into `frontend/lib/deployed-address.json` and
 repository are from a previous local deployment and are overwritten on every
 deploy.
 
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the full design: contract state
+and roles, the election state machine, the frontend↔contract flow, the
+local deployment cycle, and the security model with its limits.
+
 ## Tech stack
 
 | Layer | Technology |
@@ -93,6 +97,8 @@ blockvote/
 ├── .gitignore
 ├── LICENSE
 ├── README.md
+├── ARCHITECTURE.md                # Design, state machine, security limits
+├── CONTRIBUTING.md
 └── frontend/                      # Next.js 14 App Router app
     ├── app/
     │   ├── layout.tsx             # Global layout (Navbar + Footer)
@@ -256,6 +262,36 @@ Verified results:
   not been audited and has not been deployed to any public network.
 - Ties are resolved in favour of the earliest-added candidate, which is a
   simple deterministic rule, not a fair tie-break procedure.
+
+## Project status
+
+Educational prototype, complete for its intended scope: the full
+admin → voter → results workflow works end to end on a local Hardhat chain,
+with 29/29 contract tests and 14/14 end-to-end checks passing and a clean
+frontend production build (see Testing above). It is not deployed to any
+public network and is not under active development as a product.
+
+## Future work
+
+Possible directions if the project is extended — none of these exist today:
+
+- Ballot secrecy research: a commit–reveal scheme or zero-knowledge proofs
+  so votes are not publicly linkable to wallets.
+- Multiple elections per deployment instead of one election per deploy.
+- Admin transfer, voter deregistration, and stricter lifecycle guards (for
+  example, no new candidates or voter registrations once voting opens).
+- Deployment to a public testnet, which would first require moving the
+  hardcoded RPC URL and chain ID into configuration.
+- Pagination or indexed event queries so results scale beyond a
+  classroom-sized electorate.
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Author
+
+Mayank
 
 ## License
 
